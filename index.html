@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="QASSAM AI - مساعدك الذكي والمحاسبي">
+<link rel="manifest" href="manifest.webmanifest">
+<title>QASSAM AI</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--text:#edf3ff;--muted:#9aabc4;--accent:#55c2a5;--line:#263650;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100dvh;padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:#101827ed;backdrop-filter:blur(12px);padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#55c2a5,#2786a1);display:grid;place-items:center;font-weight:900;color:#06131c}
+h1{font-size:18px;margin:0}.sub{font-size:11px;color:var(--muted)}
+.pill{font-size:11px;color:#a9f0db;background:#173d3a;border:1px solid #28665b;padding:5px 9px;border-radius:99px}
+main{padding:16px}.welcome{padding:20px;border-radius:22px;background:linear-gradient(135deg,#1b3950,#16283d 60%,#193b3a);border:1px solid #31536a;margin-bottom:16px}
+.welcome h2{margin:0 0 8px;font-size:22px}.welcome p{margin:0;color:#c0d2e5;line-height:1.7;font-size:13px}
+.section-title{font-size:16px;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:17px;padding:15px;text-align:right;min-height:104px;display:flex;flex-direction:column;gap:8px}
+.tile:active,.nav button:active{transform:scale(.98)}.tile .ico{font-size:24px}.tile strong{font-size:14px}.tile small{font-size:11px;color:var(--muted);line-height:1.5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#0d1727;color:var(--text);border-radius:12px;padding:12px;outline:none}
+textarea{min-height:90px;resize:vertical}
+.btn{border:0;background:var(--accent);color:#06201b;border-radius:12px;padding:11px 15px;font-weight:750}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:#512c36;color:#ffdce0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#101827f5;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));}
+.nav-inner{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav button{background:none;color:var(--muted);border:0;padding:7px 3px;border-radius:12px;font-size:11px}
+.nav button.active{background:#1a3441;color:#9ce6d2}.nav .ni{display:block;font-size:19px;margin-bottom:3px}
+.page{display:none}.page.active{display:block}
+.chatlog{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto;padding:5px 0}
+.bubble{max-width:88%;padding:11px 13px;border-radius:15px;line-height:1.7;font-size:13px;white-space:pre-wrap}
+.me{align-self:flex-start;background:#1d4550}.bot{align-self:flex-end;background:var(--panel2);border:1px solid var(--line)}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat div{background:var(--panel2);padding:12px;border-radius:13px}.stat b{display:block;font-size:18px}.stat span{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted)}
+.notice{border-right:3px solid #d4a65e;padding:9px 12px;background:#342d20;border-radius:8px;color:#f6dfb5;font-size:12px;line-height:1.7}
+footer{text-align:center;color:#6f829c;font-size:10px;padding:20px}
+.hidden{display:none!important}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}main{padding:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">Q</div><div><h1>QASSAM AI</h1><div class="sub">مساعدك الذكي الشامل</div></div></div><span class="pill">الإصدار 0.1</span></header>
+<main>
+<section id="home" class="page active">
+ <div class="welcome"><h2>أهلاً بك في QASSAM AI</h2><p>منصة عربية تجمع المساعدة الذكية والمحاسبة والبرمجة والتعليم وأدوات الإنتاجية في تطبيق واحد.</p></div>
+ <div class="section-title">أقسام التطبيق</div>
+ <div class="grid">
+  <button class="tile" onclick="showPage('assistant')"><span class="ico">🤖</span><strong>المساعد الذكي</strong><small>اسأل واكتب واحصل على مساعدة</small></button>
+  <button class="tile" onclick="showPage('accounting')"><span class="ico">📊</span><strong>المحاسبة الشاملة</strong><small>قيود وحسابات وتقارير أولية</small></button>
+  <button class="tile" onclick="showPage('coding')"><span class="ico">💻</span><strong>البرمجة</strong><small>ملاحظات وأمثلة ومساعدة تعليمية</small></button>
+  <button class="tile" onclick="showPage('learning')"><span class="ico">📚</span><strong>التعليم</strong><small>خطط تعلم وملاحظات دراسية</small></button>
+  <button class="tile" onclick="showPage('tools')"><span class="ico">🧰</span><strong>الأدوات الإضافية</strong><small>آلة حاسبة وملاحظات وتحويل عملات</small></button>
+  <button class="tile" onclick="showPage('settings')"><span class="ico">⚙️</span><strong>الإعدادات والتكاملات</strong><small>تيليجرام والنسخ الاحتياطي</small></button>
+ </div>
+ <div class="section-title">ملخص سريع</div>
+ <div class="stat"><div><b id="journalCount">0</b><span>قيود محفوظة</span></div><div><b id="noteCount">0</b><span>ملاحظات محفوظة</span></div></div>
+</section>
+
+<section id="assistant" class="page">
+ <h2>🤖 المساعد الذكي</h2><p class="muted">هذه النسخة تحتوي على ردود إرشادية محلية. تفعيل نموذج ذكاء اصطناعي حقيقي يحتاج ربط خدمة خارجية، وقد تكون حصتها المجانية محدودة.</p>
+ <div class="card"><div id="chatlog" class="chatlog"><div class="bubble bot">مرحباً! أنا QASSAM AI. يمكنني مساعدتك في المحاسبة والبرمجة والدراسة والأسئلة العامة ضمن إمكانات النسخة الحالية.</div></div>
+ <div class="row"><input id="chatInput" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">إرسال</button></div></div>
+ <div class="actions"><button class="btn secondary" onclick="quickAsk('اشرح لي مبدأ المدين والدائن')">سؤال محاسبي</button><button class="btn secondary" onclick="quickAsk('كيف أبدأ تعلم البرمجة؟')">تعلم البرمجة</button></div>
+</section>
+
+<section id="accounting" class="page">
+ <h2>📊 المحاسبة الشاملة</h2><p class="muted">عملة العرض الأساسية: الريال اليمني (ر.ي). هذه أدوات تدريبية أولية وليست نظاماً محاسبياً معتمداً بعد.</p>
+ <div class="card"><h3>إضافة قيد يومية</h3>
+  <label class="muted">التاريخ</label><input type="date" id="jDate">
+  <label class="muted">البيان</label><input id="jDesc" placeholder="مثال: إثبات شراء بضاعة نقداً">
+  <div class="row"><div><label class="muted">الحساب المدين</label><input id="jDebit" placeholder="الصندوق"></div><div><label class="muted">الحساب الدائن</label><input id="jCredit" placeholder="المبيعات"></div></div>
+  <label class="muted">المبلغ بالريال اليمني</label><input id="jAmount" type="number" min="0" placeholder="0">
+  <div class="actions"><button class="btn" onclick="addJournal()">حفظ القيد</button></div>
+  <div id="jMessage" class="muted"></div>
+ </div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h3>سجل القيود</h3><button class="btn secondary" onclick="exportJournal()">تصدير CSV</button></div>
+ <div style="overflow:auto"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>المبلغ</th></tr></thead><tbody id="journalRows"></tbody></table></div></div>
+ <div class="notice">تنبيه: لا تستخدم هذه النسخة وحدها لحفظ حسابات منشأة حقيقية. يلزم تطوير واختبار دفتر الأستاذ والميزان والقوائم والصلاحيات والنسخ الاحتياطي قبل الاستخدام الفعلي.</div>
+</section>
+
+<section id="coding" class="page"><h2>💻 البرمجة</h2><div class="card"><h3>دفتر الأكواد والملاحظات</h3><textarea id="codeNote" placeholder="اكتب فكرة برمجية أو كوداً تريد الاحتفاظ به..."></textarea><div class="actions"><button class="btn" onclick="saveNote('codeNote','ملاحظة برمجية')">حفظ الملاحظة</button></div></div><div class="card"><h3>مثال JavaScript</h3><pre style="direction:ltr;text-align:left;white-space:pre-wrap;color:#a9e9d6">function greet(name) {\n  return `Hello, ${name}!`;\n}\nconsole.log(greet("QASSAM"));</pre></div></section>
+
+<section id="learning" class="page"><h2>📚 التعليم</h2><div class="card"><h3>خطة تعلم مقترحة</h3><ol class="muted"><li>أساسيات استخدام الهاتف والملفات.</li><li>مبادئ البرمجة: HTML ثم CSS ثم JavaScript.</li><li>أساسيات المحاسبة والتطبيق العملي.</li><li>Excel والجداول والدوال.</li><li>مشروع صغير وتقييم ما تعلمته.</li></ol></div><div class="card"><h3>ملاحظاتي الدراسية</h3><textarea id="studyNote" placeholder="اكتب ملخص الدرس أو أسئلتك..."></textarea><div class="actions"><button class="btn" onclick="saveNote('studyNote','ملاحظة دراسية')">حفظ</button></div></div></section>
+
+<section id="tools" class="page"><h2>🧰 الأدوات الإضافية</h2>
+ <div class="card"><h3>آلة حاسبة</h3><input id="calcA" type="number" placeholder="الرقم الأول"><select id="calcOp"><option value="+">جمع +</option><option value="-">طرح −</option><option value="*">ضرب ×</option><option value="/">قسمة ÷</option></select><input id="calcB" type="number" placeholder="الرقم الثاني"><div class="actions"><button class="btn" onclick="calculate()">احسب</button></div><p id="calcResult" class="muted"></p></div>
+ <div class="card"><h3>الملاحظات المحفوظة</h3><div id="notesList" class="muted">لا توجد ملاحظات بعد.</div></div>
+ <div class="card"><h3>تحويل العملات</h3><p class="muted">أداة التحويل تحتاج أسعار صرف حديثة من مصدر خارجي. لا نضع أسعاراً تقديرية حتى لا نعطي نتيجة مضللة.</p></div>
+</section>
+
+<section id="settings" class="page"><h2>⚙️ الإعدادات والتكاملات</h2>
+ <div class="card"><h3>بوت تيليجرام</h3><p class="muted">يمكن ربط بوت تيليجرام لاحقاً بخادم آمن. لا تضع رمز البوت داخل ملف HTML أو ترسله في المحادثة.</p><a href="https://t.me/BotFather" target="_blank" rel="noopener" style="color:#83d8c3">فتح BotFather</a></div>
+ <div class="card"><h3>النسخ الاحتياطي</h3><p class="muted">صدّر بيانات القيود والملاحظات واحتفظ بها في مكان آمن.</p><div class="actions"><button class="btn" onclick="backupData()">تنزيل نسخة احتياطية</button><label class="btn secondary" for="restoreFile">استعادة نسخة</label><input class="hidden" id="restoreFile" type="file" accept="application/json" onchange="restoreData(event)"></div></div>
+ <div class="card"><h3>عن التطبيق</h3><p class="muted">QASSAM AI · إصدار تجريبي 0.1.0<br>واجهة أولية قابلة للتطوير. بعض الخدمات مثل الذكاء الاصطناعي التوليدي والصور والفيديو تتطلب تكاملاً خارجياً وقد لا تكون مجانية دائماً.</p></div>
+</section>
+<footer>QASSAM AI · إصدار تجريبي أولي</footer>
+</main>
+<nav class="nav"><div class="nav-inner">
+<button class="active" data-page="home" onclick="showPage('home')"><span class="ni">⌂</span>الرئيسية</button>
+<button data-page="assistant" onclick="showPage('assistant')"><span class="ni">🤖</span>المساعد</button>
+<button data-page="accounting" onclick="showPage('accounting')"><span class="ni">📊</span>المحاسبة</button>
+<button data-page="tools" onclick="showPage('tools')"><span class="ni">🧰</span>الأدوات</button>
+</div></nav>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);refresh()}
+function sendChat(){let v=$('chatInput').value.trim();if(!v)return;addBubble(v,'me');$('chatInput').value='';let reply=localReply(v);setTimeout(()=>addBubble(reply,'bot'),180)}
+function quickAsk(v){$('chatInput').value=v;sendChat()}
+function addBubble(t,c){let d=document.createElement('div');d.className='bubble '+c;d.textContent=t;$('chatlog').appendChild(d);$('chatlog').scrollTop=$('chatlog').scrollHeight}
+function localReply(q){let s=q.toLowerCase();if(s.includes('مدين')||s.includes('دائن')||s.includes('محاسب'))return 'في المحاسبة، المدين هو الطرف الأيسر من القيد والدائن هو الطرف الأيمن. في القيد المتوازن يجب أن يتساوى إجمالي المدين مع إجمالي الدائن. مثال: عند شراء أثاث نقداً، نجعل الأثاث مديناً والصندوق دائناً.';if(s.includes('برمج')||s.includes('كود'))return 'ابدأ بتعلم HTML لبناء هيكل الصفحة، ثم CSS لتنسيقها، ثم JavaScript لإضافة التفاعل. جرّب بناء صفحة بسيطة وتطويرها خطوة بخطوة.';if(s.includes('excel')||s.includes('إكسل'))return 'ابدأ بالخلايا والصفوف والأعمدة، ثم تعلم SUM وAVERAGE وIF وXLOOKUP، وبعدها الجداول المحورية وربط أوراق العمل.';if(s.includes('مرحبا')||s.includes('السلام'))return 'أهلاً بك! كيف أساعدك اليوم؟ يمكنك سؤالي عن المحاسبة أو البرمجة أو الدراسة.';return 'وصل سؤالك. هذه النسخة التجريبية تعمل حالياً بردود إرشادية محلية محدودة، وليست متصلة بنموذج ذكاء اصطناعي مباشر. يمكن إضافة مزود مجاني محدود لاحقاً من خلال خادم آمن.'}
+function addJournal(){let date=$('jDate').value,desc=$('jDesc').value.trim(),debit=$('jDebit').value.trim(),credit=$('jCredit').value.trim(),amount=Number($('jAmount').value);if(!date||!desc||!debit||!credit||!amount||amount<0){$('jMessage').textContent='أكمل جميع الحقول وأدخل مبلغاً صحيحاً.';return}let a=read('qassam_journal');a.push({date,desc,debit,credit,amount});write('qassam_journal',a);$('jMessage').textContent='تم حفظ القيد على هذا الجهاز.';['jDesc','jDebit','jCredit','jAmount'].forEach(x=>$(x).value='');refresh()}
+function refresh(){let a=read('qassam_journal'),n=read('qassam_notes');$('journalCount').textContent=a.length;$('noteCount').textContent=n.length;$('journalRows').innerHTML=a.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.desc)}</td><td>${esc(x.debit)}</td><td>${esc(x.credit)}</td><td>${Number(x.amount).toLocaleString('ar-YE')}</td></tr>`).join('');$('notesList').innerHTML=n.length?n.map(x=>`<p>• <b>${esc(x.title)}</b>: ${esc(x.body.slice(0,100))}</p>`).join(''):'لا توجد ملاحظات بعد.'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveNote(id,title){let body=$(id).value.trim();if(!body)return;let n=read('qassam_notes');n.push({title,body,at:new Date().toISOString()});write('qassam_notes',n);$(id).value='';refresh();alert('تم حفظ الملاحظة على هذا الجهاز.')}
+function calculate(){let a=Number($('calcA').value),b=Number($('calcB').value),op=$('calcOp').value;if(!$('calcA').value||!$('calcB').value){$('calcResult').textContent='أدخل الرقمين أولاً.';return}if(op==='/'&&b===0){$('calcResult').textContent='لا يمكن القسمة على صفر.';return}let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;$('calcResult').textContent='النتيجة: '+r.toLocaleString('ar-YE')}
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function exportJournal(){let rows=[['التاريخ','البيان','الحساب المدين','الحساب الدائن','المبلغ'],...read('qassam_journal').map(x=>[x.date,x.desc,x.debit,x.credit,x.amount])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');download('QASSAM-journal.csv',csv,'text/csv;charset=utf-8')}
+function backupData(){download('QASSAM-backup.json',JSON.stringify({journal:read('qassam_journal'),notes:read('qassam_notes')},null,2),'application/json')}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.journal)||!Array.isArray(d.notes))throw 0;write('qassam_journal',d.journal);write('qassam_notes',d.notes);refresh();alert('تمت استعادة البيانات.')}catch{alert('ملف النسخة الاحتياطية غير صالح.')}};r.readAsText(f)}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+$('jDate').value=new Date().toISOString().slice(0,10);refresh();
+</script>
+</body></html>
